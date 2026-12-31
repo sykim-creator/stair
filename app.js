@@ -64,7 +64,7 @@
   const sdel = (k) => { try { sessionStorage.removeItem(k); } catch (_) {} };
 
   $('evName').textContent = CONFIG.EVENT_NAME;
-  $('evPeriod').textContent = CONFIG.EVENT_PERIOD + (API.isDemo ? '  (데모 모드)' : '');
+  if ($('evPeriod')) $('evPeriod').textContent = CONFIG.EVENT_PERIOD + (API.isDemo ? '  (데모 모드)' : '');
   CONFIG.DEPARTMENTS.forEach((d) => $('dept').add(new Option(d, d)));
 
   // ---------- 화면 전환 ----------
