@@ -371,7 +371,7 @@
       const r = await API.call('ranking', { key: doneKey });
       renderRank(box, r, doneMode, doneUser, 30);
       const p = doneUser && r.individual.find((x) => x.name === doneUser.name && x.dept === doneUser.dept);
-      $('doneRank').textContent = p ? `현재 내 순위 ${p.rank}위 · 누적 ${p.floors}층` : '';
+      $('doneRank').textContent = p ? `이번 달 내 순위 ${p.rank}위 · ${p.floors}층` : '';
     } catch (e) { box.textContent = '랭킹을 불러오지 못했습니다: ' + e.message; }
   }
   $('dTabInd').onclick = () => { doneMode = 'ind'; setDoneTabs(); loadDoneRank(); };
